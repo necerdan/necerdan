@@ -31,10 +31,11 @@ main{max-width:1150px;margin:auto;padding:36px 20px 55px}
 .status{color:#65717d;text-align:center;margin:10px 0 0}
 .party-section{margin-top:32px}
 .party-list{background:#fff;border:1px solid #deded8;border-top:3px solid var(--gold);padding:8px 22px}
-.party-row{display:flex;align-items:center;gap:13px;border-bottom:1px solid #deded8;padding:14px 0}
+.party-row{display:grid;grid-template-columns:13px minmax(0,1fr) auto;align-items:start;column-gap:13px;row-gap:7px;border-bottom:1px solid #deded8;padding:17px 0}
 .party-row:last-child{border-bottom:0}
-.party-swatch{flex:0 0 13px;width:13px;height:13px;border-radius:50%;background:var(--party-color)}
-.party-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.party-swatch{width:13px;height:13px;border-radius:50%;background:var(--party-color);margin-top:7px}
+.party-name{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.party-description{grid-column:2/-1;margin:0;color:#65717d;font-size:15px;line-height:1.6;overflow-wrap:break-word}
 .party-count{font:600 19px/1.2 "Roboto Slab",Georgia,serif;white-space:nowrap}
 footer p{max-width:850px}
 @media(max-width:700px){.hero{padding-block:26px}main{padding-top:24px;padding-bottom:35px}.chamber{padding:18px 12px}.party-list{padding:8px 14px}}
@@ -194,7 +195,7 @@ body > header > .header-ornament{display:none;pointer-events:none}
 <footer><strong><span data-en="Chronicles of the State of Necerdan" >Хроники Государства Нэцэрдан</span></strong><p><span data-en="Necerdan is a fictional state created for an original literary project. This website is not a portal of a real state." >Нэцэрдан — вымышленное государство авторского литературного проекта. Этот сайт не является порталом реально существующего государства.</span></p><a href="#"><span data-en="Back to top ↑" >Вернуться наверх ↑</span></a></footer>
 <script>
 (function(){
-  const parties=[{"ru":"Научно-Демократический прогресс — НДП","en":"Scientific Democratic Progress — NDP","seats":36,"color":"#2464ae"},{"ru":"ЛИПАН — Либеральная партия Нэцэрдана","en":"LIPAN — Liberal Party of Necerdan","seats":27,"color":"#f2d13d"},{"ru":"Оборонно-милитарная партия — ОМП","en":"Defence-Militarist Party — OMP","seats":19,"color":"#279253"},{"ru":"Солидарность рабочих","en":"Workers’ Solidarity","seats":11,"color":"#ec858b"},{"ru":"Национальный фронт","en":"National Front","seats":7,"color":"#e58029"}];
+  const parties=[{"ru":"Научно-Демократический прогресс — НДП","en":"Scientific Democratic Progress — NDP","seats":36,"color":"#2464ae","descriptionRu":"Умеренно-консервативная партия. Умеренный консерватизм предполагает сохранение традиций, стабильности и устойчивых государственных и общественных институтов при готовности к постепенным реформам вместо резких преобразований. Партия была запрещена в 4 году и возобновила свою деятельность в сентябре 5 года.","descriptionEn":"A moderately conservative party. Moderate conservatism seeks to preserve traditions, stability and established state and social institutions while remaining open to gradual reform rather than abrupt change. The party was banned in Year 4 and resumed its activities in September of Year 5."},{"ru":"ЛИПАН — Либеральная партия Нэцэрдана","en":"LIPAN — Liberal Party of Necerdan","seats":27,"color":"#f2d13d","descriptionRu":"Либеральная партия, отстаивающая права и свободы личности, равенство перед законом и верховенство права. Была запрещена в 4 году и возобновила свою деятельность в октябре 5 года.","descriptionEn":"A liberal party advocating individual rights and freedoms, equality before the law and the rule of law. It was banned in Year 4 and resumed its activities in October of Year 5."},{"ru":"Оборонно-милитарная партия — ОМП","en":"Defence-Militarist Party — OMP","seats":19,"color":"#279253","descriptionRu":"Бывшая Военно-Революционная партия. Отстаивает политические идеи и взгляды генерала Джохара Мусджаридана.","descriptionEn":"Formerly the Military Revolutionary Party. It upholds the political ideas and views of General Dzhokhar Musdjaridan."},{"ru":"Солидарность рабочих","en":"Workers’ Solidarity","seats":11,"color":"#ec858b","descriptionRu":"Социалистическая партия профсоюзной направленности, отстаивающая трудовые права и интересы рабочих.","descriptionEn":"A socialist, trade-union-oriented party advocating the labour rights and interests of workers."},{"ru":"Национальный фронт","en":"National Front","seats":7,"color":"#e58029","descriptionRu":"Партия правого толка, выступающая за защиту национальных интересов Нэцэрдана.","descriptionEn":"A right-wing party advocating the protection of Necerdan’s national interests."}];
   const nodes=[...document.querySelectorAll('[data-en]')];
   const russian=nodes.map(el=>el.textContent);
   const buttons=[...document.querySelectorAll('[data-lang]')];
@@ -222,7 +223,8 @@ body > header > .header-ornament{display:none;pointer-events:none}
       const swatch=document.createElement('span');swatch.className='party-swatch';swatch.style.setProperty('--party-color',party.color);swatch.setAttribute('aria-hidden','true');
       const label=document.createElement('span');label.className='party-name';label.textContent=name;
       const count=document.createElement('span');count.className='party-count';count.textContent=party.seats+(lang==='en'?' seats':' мест');
-      row.append(swatch,label,count);list.append(row);
+      const desc=document.createElement('p');desc.className='party-description';desc.textContent=lang==='en'?party.descriptionEn:party.descriptionRu;
+      row.append(swatch,label,count,desc);list.append(row);
     }
     status.textContent=lang==='en'?'Distribution of all 100 seats.':'Распределение всех 100 депутатских мест.';
   }
