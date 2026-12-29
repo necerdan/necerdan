@@ -9,6 +9,11 @@
 html[lang="en"] .only-ru,html:not([lang="en"]) .only-en{display:none!important}
 .dictionary-main{max-width:none;width:100%;padding:20px 20px 30px}
 .dictionary-main #dictionary{margin:0 0 25px}
+.dictionary-main #language-audio{margin:0 0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,640px);align-items:center;gap:14px 28px;background:#fff;border:1px solid #deded8;border-top:3px solid var(--gold);padding:16px 20px}
+#language-audio h2{margin:0;font:600 clamp(18px,2vw,24px)/1.35 Georgia,serif;color:var(--navy)}
+#language-audio audio{display:block;width:100%;min-width:0;height:44px;accent-color:var(--navy)}
+#language-audio audio:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.dictionary-main #language-audio{grid-template-columns:minmax(0,1fr);padding:14px 12px;gap:10px;margin-bottom:12px}}
 .pdf-reader{border:1px solid #deded8;border-top:3px solid var(--gold);background:#fff;min-width:0}
 .pdf-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#fff;border-bottom:1px solid #deded8;font:14px/1.4 "Segoe UI",system-ui,sans-serif}
 .pdf-control-group,.pdf-search{display:flex;align-items:center;gap:5px;margin:0}
@@ -76,7 +81,15 @@ body > header > .header-ornament{display:none;pointer-events:none}
 </head>
 <body><header><div class="brand"><span class="national-ribbon" aria-hidden="true"></span><div><small>ĎUMHURJIAT NECERDAN</small><h1><span data-i18n="Республика Нэцэрдан">Республика Нэцэрдан</span></h1></div></div><span class="header-ornament" aria-hidden="true"></span><div aria-label="Language" class="language-switch" role="group"><button data-lang="ru" type="button">RU</button><button data-lang="en" type="button">EN</button></div><nav aria-label="Разделы сайта" data-i18n-aria-label="Разделы сайта"><a href="index.html"><span data-i18n="← Главная страница">← Главная страница</span></a><a href="#dictionary"><span data-i18n="Словарь">Словарь</span></a></nav></header>
 <div class="hero language-hero"><div class="eyebrow" lang="art-x-necer">Necerjazan</div><h2><span data-i18n="Язык Нэцэр">Язык Нэцэр</span></h2><p><span data-i18n="Слова и выражения языка нэцэр.">Слова и выражения языка нэцэр.</span></p></div>
-<main class="dictionary-main"><section id="dictionary">
+<main class="dictionary-main">
+<section id="language-audio" aria-labelledby="language-audio-title">
+  <h2 id="language-audio-title"><span class="only-ru">Как звучит язык Нэцэр</span><span class="only-en">What the Necer language sounds like</span></h2>
+  <audio controls preload="metadata" aria-labelledby="language-audio-title" lang="art-x-necer">
+    <source src="necerjazan-speech.mp3" type="audio/mpeg">
+    <a href="necerjazan-speech.mp3"><span class="only-ru">Скачать аудиозапись</span><span class="only-en">Download the recording</span></a>
+  </audio>
+</section>
+<section id="dictionary">
 <div class="pdf-reader" aria-label="PDF">
   <div class="pdf-toolbar">
     <div class="pdf-control-group">
