@@ -38,7 +38,9 @@ body > header > .header-ornament{display:none;pointer-events:none}
 <style id="fiction-disclaimer-language">html:not([lang="en"]) .disclaimer-en,html[lang="en"] .disclaimer-ru{display:none}</style>
 <style id="speech-archive-language">html:not([lang="en"]) .archive-en,html[lang="en"] .archive-ru{display:none!important}</style>
 <style id="speech-archive-layout">
-main{max-width:1150px;margin:auto;padding:32px 20px 52px;min-height:45vh}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>header,body>footer{flex:0 0 auto;width:100%}
+body>main{flex:1 0 auto;width:100%;max-width:1150px;margin:0 auto;padding:32px 20px 52px;min-height:0}
 .archive-empty{margin:0;color:var(--ink)}
 .archive-empty p{margin:0}
 </style>
