@@ -1,7 +1,10 @@
 import {getDocument, GlobalWorkerOptions} from './pdf.min.mjs';
 
 GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.mjs', import.meta.url).href;
-const file = new URL('../necerjazan-v5.pdf', import.meta.url).href;
+const pdfUrl = new URL('../necerjazan.pdf', import.meta.url);
+pdfUrl.searchParams.set('v', Date.now().toString());
+const file = pdfUrl.href;
+document.querySelector('.pdf-download').href = file;
 const el = id => document.getElementById(id);
 const scroll = el('pdf-scroll'), pages = el('pdf-pages'), loading = el('pdf-loading');
 const pageInput = el('pdf-page'), total = el('pdf-total'), prev = el('pdf-prev'), next = el('pdf-next');
@@ -35,7 +38,7 @@ function setCurrent(number) {
   next.disabled = current === doc.numPages;
   // Retain the nearby pages only, so browsing the full PDF does not
   // accumulate all high-resolution canvases in memory on mobile.
-  for(const item of sheets) if(item.rendered && !item.rendering && Math.abs(item.number-current)>5){
+  for(const item of sheets) if(item.rendered && !item.rendering && Math.abs(item.number-current)>2){
     item.node.replaceChildren();item.rendered=false;item.markLayer=null;item.viewport=null;
   }
 }
@@ -65,7 +68,8 @@ function showRenderError(err) {
 }
 function resize(force=false){
   if (!doc) return;
-  const width = Math.max(1,Math.min(850,scroll.clientWidth-26));
+  const pageStyle=getComputedStyle(pages);
+  const width=Math.max(1,scroll.clientWidth-parseFloat(pageStyle.paddingLeft)-parseFloat(pageStyle.paddingRight)-2);
   if (!force && Math.abs(width-fitWidth)<2) return;
   fitWidth = width;
   const at = current;
@@ -121,11 +125,13 @@ async function render(item){
     const page=await doc.getPage(item.number);
     if(g!==generation)return;
     const natural=page.getViewport({scale:1});
+    item.ratio=natural.height/natural.width;
     const viewport=page.getViewport({scale:parseFloat(item.node.style.width)/natural.width});
+    item.node.style.height=Math.round(viewport.height)+'px';
     const canvas=document.createElement('canvas'), markLayer=document.createElement('div');
     markLayer.className='pdf-marks';
     // Cap the bitmap size for high-DPI phones and large zoom levels.
-    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4_000_000/(viewport.width*viewport.height)));
+    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(6_000_000/(viewport.width*viewport.height)));
     canvas.width=Math.ceil(viewport.width*dpr);canvas.height=Math.ceil(viewport.height*dpr);
     canvas.setAttribute('role','img');
     canvas.setAttribute('aria-label','PDF page '+item.number);
